@@ -1,4 +1,4 @@
-"""DeepSeek-V4-Pro Adjudicator Bridge — proxies requests to the DeepSeek cloud API."""
+"""DeepSeek-V4.1-Flash Adjudicator Bridge — proxies requests to the DeepSeek cloud API."""
 
 import os
 
@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY", "")
 DEEPSEEK_BASE_URL = os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
-DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
+DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-flash")
 
 app = FastAPI(title="DeepSeek Adjudicator Bridge")
 

@@ -41,7 +41,7 @@ PROVIDERS: dict[str, dict[str, str]] = {
     "deepseek": {
         "base_url": os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
         "api_key": os.getenv("DEEPSEEK_API_KEY", ""),
-        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-chat"),
+        "model": os.getenv("DEEPSEEK_MODEL", "deepseek-flash"),
     },
     "anthropic": {
         "base_url": os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com"),

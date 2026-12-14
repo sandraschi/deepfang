@@ -68,7 +68,7 @@ async def deepfang_sanitize(content: str, source: str = "mcp") -> dict[str, Any]
 
 
 async def deepfang_adjudicate(content: str) -> dict[str, Any]:
-    """Submit content to DeepSeek-V4-Pro for adjudication (approve/deny with rationale)."""
+    """Submit content to DeepSeek-V4.1-Flash for adjudication (approve/deny with rationale)."""
     if _supervisor is None:
         return {"success": False, "error": "Supervisor not initialized."}
     sanitize_result = await _supervisor.sanitize(content, "adjudicate_direct")
@@ -164,7 +164,7 @@ def deepfang_quick_start() -> str:
 
 1. Check status: deepfang_status() to confirm all services are healthy.
 2. Sanitize: deepfang_sanitize(content="...") runs ZeroClaw threat assessment first.
-3. Adjudicate: deepfang_adjudicate(content="...") submits to DeepSeek-V4-Pro for approve/deny.
+3. Adjudicate: deepfang_adjudicate(content="...") submits to DeepSeek-V4.1-Flash for approve/deny.
 4. Dispatch: deepfang_dispatch(content="...") sends approved work to Moltbot worker.
 5. Pipeline: deepfang_pipeline(content="...") runs the full sanitize→adjudicate→dispatch in one call.
 
@@ -180,7 +180,7 @@ def deepfang_pipeline_workflow() -> str:
 1. Call deepfang_status() to confirm ZeroClaw, DeepSeek, and Moltbot are all healthy.
 2. Call deepfang_pipeline(content="<task description or code change>") - this runs:
    a. ZeroClaw sanitization (threat scoring, injection detection)
-   b. DeepSeek-V4-Pro adjudication (approve/deny with rationale)
+   b. DeepSeek-V4.1-Flash adjudication (approve/deny with rationale)
    c. Moltbot worker dispatch (only if approved, writes to local Git mirrors)
 3. If denied, inspect the rationale in the response and iterate on the content.
 4. Call deepfang_audit() periodically to review the adjudication log for patterns.

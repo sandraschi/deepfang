@@ -42,7 +42,7 @@ const DEFAULT_SETTINGS: Settings = {
   ollamaUrl: "http://localhost:11434",
   ollamaModel: "qwen2.5:14b",
   useLocalLlm: false,
-  adjudicatorModel: "deepseek-chat",
+  adjudicatorModel: "deepseek-flash",
 };
 
 // ── Design tokens (inline since Tailwind v4 is config-less) ──────────────
@@ -209,7 +209,7 @@ function PipelinePage({ health, refetchHealth }: { health: HealthData | null; re
 
   const stages = [
     { icon: Shield,  label: "Sanitizer",   sub: "Regex · threat score",   port: 10958, ok: sanitizerOk },
-    { icon: Gavel,   label: "Adjudicator", sub: "DeepSeek-V4-Pro · LLM",  port: 10959, ok: deepseekOk  },
+    { icon: Gavel,   label: "Adjudicator", sub: "DeepSeek-V4.1-Flash · LLM",  port: 10959, ok: deepseekOk  },
     { icon: Wrench,  label: "Worker",      sub: "Air-gapped · no WAN",    port: 10960, ok: workerOk    },
   ];
 
@@ -742,7 +742,7 @@ interface Message { role: "user" | "assistant"; content: string; ts: number; }
 const SYSTEM_PROMPT = `You are DeepFang Expert — a specialist in AI agent security, execution isolation, and the DeepFang pipeline specifically.
 
 DeepFang context:
-- Three-stage pipeline: Sanitizer (regex, <5ms, :10958) → Adjudicator (DeepSeek-V4-Pro, :10959) → Worker (air-gapped Docker, :10960)
+- Three-stage pipeline: Sanitizer (regex, <5ms, :10958) → Adjudicator (DeepSeek-V4.1-Flash, :10959) → Worker (air-gapped Docker, :10960)
 - Worker network: internal: true — no WAN egress at kernel level
 - Sanitizer rules in configs/sanitizer/rules.yaml — 6 hard denies, 5 safe allows
 - Worker allowlist: git, python, python3, node, npm, npx, uv, cargo, go, pwsh, mkdir, cp, mv, cat, echo, ls
@@ -944,7 +944,7 @@ function HelpPage() {
         <div className="space-y-2 pt-1">
           {[
             { stage: "Stage 1 — Sanitizer", desc: "Regex pattern matching against rules.yaml. Executes in <5ms. Blocks known dangerous patterns before any LLM is involved.", port: "10958" },
-            { stage: "Stage 2 — Adjudicator", desc: "DeepSeek-V4-Pro reads the full task in context. Classifies intent as approve or deny with a written rationale.", port: "10959" },
+            { stage: "Stage 2 — Adjudicator", desc: "DeepSeek-V4.1-Flash reads the full task in context. Classifies intent as approve or deny with a written rationale.", port: "10959" },
             { stage: "Stage 3 — Worker", desc: "Air-gapped Docker container with internal: true — no internet route at the kernel level. Runs approved tasks against your local Git repos.", port: "10960" },
           ].map(({ stage, desc, port }) => (
             <div key={stage} className="flex gap-3">
@@ -1138,9 +1138,7 @@ function SettingsPage() {
                 onChange={e => update({ adjudicatorModel: e.target.value })}
                 className="w-full bg-[#0a0a0b] border border-[#26262d] rounded-lg px-3 py-2.5 text-sm text-[#e8e8ed] focus:outline-none focus:border-[rgba(245,158,11,0.4)] font-mono appearance-none"
               >
-                <option value="deepseek-chat">deepseek-chat</option>
-                <option value="deepseek-reasoner">deepseek-reasoner</option>
-                <option value="deepseek-coder">deepseek-coder</option>
+                <option value="deepseek-flash">deepseek-flash</option>
               </select>
             </label>
             <p className="text-xs text-[#35353d]">
