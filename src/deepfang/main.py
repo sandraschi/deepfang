@@ -87,7 +87,7 @@ class DeepFangSupervisor:
             return {"allowed": False, "error": str(e), "threat_score": 1.0}
 
     async def adjudicate(self, content: str, sanitize_result: dict[str, Any]) -> dict[str, Any]:
-        """Submit sanitized content to DeepSeek-V4-Pro for adjudication."""
+        """Submit sanitized content to DeepSeek-V4.1-Flash for adjudication."""
         try:
             resp = await self.client.post(
                 f"{self.deepseek_url}/adjudicate",

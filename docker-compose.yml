@@ -22,7 +22,7 @@ services:
       timeout: 5s
       retries: 3
 
-  # ── DeepSeek-V4-Pro Adjudicator Bridge ──────────────────────────────────
+  # ── DeepSeek-V4.1-Flash Adjudicator Bridge ──────────────────────────────────
   deepseek-bridge:
     build:
       context: .
@@ -34,7 +34,7 @@ services:
     environment:
       - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
       - DEEPSEEK_BASE_URL=${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
-      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-chat}
+      - DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek-flash}
       - PORT=10959
     networks:
       - deepfang-adjudicate
